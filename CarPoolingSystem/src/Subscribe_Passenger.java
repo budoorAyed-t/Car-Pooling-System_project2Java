@@ -3,25 +3,20 @@ public class Subscribe_Passenger extends Passenger{
     public Subscribe_Passenger(){
 
     }
-    public Subscribe_Passenger(String name, String ID, Car car, int passNum){
+    public Subscribe_Passenger(String name, String ID, Car car){
         super(name, ID);
-        reserveCar(car, passNum);
+        reserveCar(car);
     }
 
-    public void reserveCar(Car car, int passNum){
+    public void reserveCar(Car car){
         try {
             invalidPassengerCapacity(car.getPassCapacity());
             tripCost = car.getRoute().getTripPrice()*0.5;
-            if (passNum <= car.getPassCapacity()){
-                reservedCar = car;
-                reservedCar.setPassCapacity(car.getPassCapacity()-passNum);
-                carIsReserved = true;
-            }
-            else{
-                System.out.println("The number of passengers exceeded the vehicle's capacity.\nTrip: "+this.toString());
-            }
+            reservedCar = car;
+            reservedCar.setPassCapacity(car.getPassCapacity()-1);
+            carIsReserved = true;
         } catch (Exception e) {
-            System.out.println(e.getMessage());
+            System.out.println(e.getMessage()+" \n"+car.toString());
         }
     }
 

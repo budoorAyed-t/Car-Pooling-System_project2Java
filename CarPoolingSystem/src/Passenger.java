@@ -35,11 +35,11 @@ abstract class Passenger {
 
     protected void invalidPassengerCapacity(int x) throws Exception{
         if (x <= 0){
-            throw new Exception("Invalid Passenger Capacity. The passenger capacity must be 1 or larger.");
+            throw new Exception("The vehicle has reached its maximum passenger capacity.");
         }
     }
 
-    abstract void reserveCar(Car car, int passNum) throws Exception;
+    abstract void reserveCar(Car car) throws Exception;
 
     public void tripDisplay(){
         System.out.println("No trip has been assigned yet.");

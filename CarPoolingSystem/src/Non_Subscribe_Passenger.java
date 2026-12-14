@@ -4,31 +4,26 @@ public class Non_Subscribe_Passenger extends Passenger{
     public Non_Subscribe_Passenger(){
 
     }
-    public Non_Subscribe_Passenger(String name, String ID, Car car, int passNum, boolean discountCoupon){
+    public Non_Subscribe_Passenger(String name, String ID, Car car, boolean discountCoupon){
         super(name, ID);
         this.discountCoupon = discountCoupon;
-        reserveCar(car, passNum);
+        reserveCar(car);
     }
 
-    public void reserveCar(Car car, int passNum){
+    public void reserveCar(Car car){
         try {
             invalidPassengerCapacity(car.getPassCapacity());
-            if (passNum <= car.getPassCapacity()){
-                reservedCar = car;
-                reservedCar.setPassCapacity(car.getPassCapacity()-passNum);
-                carIsReserved = true;
-                if (discountCoupon) {
-                    tripCost = car.getRoute().getTripPrice() - (car.getRoute().getTripPrice() * 0.1);
-                }
-                else {
-                    tripCost = car.getRoute().getTripPrice();
-                }
+            reservedCar = car;
+            reservedCar.setPassCapacity(car.getPassCapacity()-1);
+            carIsReserved = true;
+            if (discountCoupon) {
+                tripCost = car.getRoute().getTripPrice() - (car.getRoute().getTripPrice() * 0.1);
             }
-            else{
-                System.out.println("The number of passengers exceeded the vehicle's capacity.");
+            else {
+                tripCost = car.getRoute().getTripPrice();
             }
         } catch (Exception e) {
-            System.out.println(e.getMessage());
+            System.out.println(e.getMessage()+" \n"+car.toString());
         }
     }
 
