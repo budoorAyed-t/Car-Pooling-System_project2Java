@@ -3,6 +3,7 @@ abstract class Passenger {
     private String ID;
     protected Car reservedCar;
     protected double tripCost;
+    protected boolean carIsReserved = false;
 
     public Passenger(){
 

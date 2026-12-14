@@ -1,7 +1,7 @@
 public class Car {
-    private String code;
+    private String code = "";
     private Route route;
-    private int passCapacity; // maximum passenger capacity for the car.
+    private static int passCapacity; // maximum passenger capacity for the car.
 
     public Car(){
 

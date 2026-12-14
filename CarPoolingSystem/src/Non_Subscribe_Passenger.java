@@ -15,8 +15,10 @@ public class Non_Subscribe_Passenger extends Passenger{
             invalidPassengerCapacity(car.getPassCapacity());
             if (passNum <= car.getPassCapacity()){
                 reservedCar = car;
+                reservedCar.setPassCapacity(car.getPassCapacity()-passNum);
+                carIsReserved = true;
                 if (discountCoupon) {
-                    tripCost = car.getRoute().getTripPrice() * 0.1;
+                    tripCost = car.getRoute().getTripPrice() - (car.getRoute().getTripPrice() * 0.1);
                 }
                 else {
                     tripCost = car.getRoute().getTripPrice();
@@ -32,14 +34,19 @@ public class Non_Subscribe_Passenger extends Passenger{
 
     @Override
     public void tripDisplay(){
-        System.out.println("Passenger name: " + super.getName() +
-                ".\nCar reserved: " + reservedCar.getCode() +
-                ".\nDestination: " + reservedCar.getRoute().getDestinationAddress());
-        if (discountCoupon) {
-            System.out.println("Trip cost: $" + tripCost + " (A 10% coupon discount applied.)");
+        System.out.println("Passenger name: " + super.getName());
+        if (carIsReserved) {
+            System.out.println(
+                    "Car reserved: " + reservedCar.getCode() +
+                    "\nDestination: " + reservedCar.getRoute().getDestinationAddress());
+            if (discountCoupon) {
+                System.out.println("Trip cost: $" + tripCost + " (A 10% coupon discount applied.)");
+            } else {
+                System.out.println("Trip cost: $" + tripCost);
+            }
         }
         else {
-            System.out.println("Trip cost: $" + tripCost);
+            super.tripDisplay();
         }
     }
 }
